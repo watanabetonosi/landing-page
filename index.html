@@ -3,876 +3,25 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Código Centurión - Tu Plan de Evacuación Financiera</title>
+    <title>Codigo Centurion - Tu Plan de Evacuacion Financiera</title>
+    <meta name="description" content="Tu plan de evacuacion hacia la independencia financiera. Domina los algoritmos antes de que ellos te dominen a ti.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&family=Sora:wght@100;200;300;400;500;600;700;800&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --bg-primary: #0b0b0b;
-            --bg-secondary: #111111;
-            --bg-card: #161616;
-            --accent-orange: #ce4901;
-            --accent-orange-light: #f86d22;
-            --accent-purple: #6b5ce7;
-            --accent-blue: #4a90d9;
-            --text-primary: #ffffff;
-            --text-secondary: #a0a0a0;
-            --text-muted: #666666;
-            --gradient-purple: linear-gradient(135deg, #6b5ce7 0%, #4a90d9 100%);
-            --gradient-dark: linear-gradient(180deg, #0b0b0b 0%, #161616 100%);
-            --border-color: #2a2a2a;
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: var(--bg-primary);
-            color: var(--text-primary);
-            line-height: 1.6;
-            overflow-x: hidden;
-        }
-
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 24px;
-        }
-
-        /* Navigation */
-        .navbar {
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            z-index: 1000;
-            background: rgba(11, 11, 11, 0.95);
-            backdrop-filter: blur(10px);
-            border-bottom: 1px solid var(--border-color);
-        }
-
-        .navbar .container {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 16px 24px;
-        }
-
-        .logo {
-            font-family: 'Sora', sans-serif;
-            font-size: 24px;
-            font-weight: 700;
-            background: var(--gradient-purple);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 32px;
-            list-style: none;
-        }
-
-        .nav-links a {
-            color: var(--text-secondary);
-            text-decoration: none;
-            font-size: 14px;
-            font-weight: 500;
-            transition: color 0.3s ease;
-        }
-
-        .nav-links a:hover {
-            color: var(--text-primary);
-        }
-
-        .nav-cta {
-            background: var(--gradient-purple);
-            color: var(--text-primary);
-            padding: 10px 24px;
-            border-radius: 8px;
-            text-decoration: none;
-            font-size: 14px;
-            font-weight: 600;
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-        }
-
-        .nav-cta:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 10px 30px rgba(107, 92, 231, 0.3);
-        }
-
-        /* Hero Section */
-        .hero {
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            padding: 120px 24px 80px;
-            background: var(--bg-primary);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .hero::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 800px;
-            height: 800px;
-            background: radial-gradient(circle, rgba(107, 92, 231, 0.15) 0%, transparent 70%);
-            pointer-events: none;
-        }
-
-        .hero::after {
-            content: '';
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            right: 0;
-            height: 200px;
-            background: linear-gradient(to top, var(--bg-secondary), transparent);
-            pointer-events: none;
-        }
-
-        .hero-content {
-            position: relative;
-            z-index: 1;
-            max-width: 900px;
-        }
-
-        .hero-badge {
-            display: inline-block;
-            background: rgba(107, 92, 231, 0.2);
-            border: 1px solid rgba(107, 92, 231, 0.3);
-            color: var(--accent-purple);
-            padding: 8px 20px;
-            border-radius: 50px;
-            font-size: 12px;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            margin-bottom: 32px;
-        }
-
-        .hero h1 {
-            font-family: 'Sora', sans-serif;
-            font-size: clamp(40px, 7vw, 72px);
-            font-weight: 800;
-            line-height: 1.1;
-            margin-bottom: 24px;
-            background: linear-gradient(135deg, #ffffff 0%, #a0a0a0 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        .hero-subtitle {
-            font-size: clamp(18px, 2.5vw, 22px);
-            color: var(--text-secondary);
-            max-width: 700px;
-            margin: 0 auto 48px;
-            line-height: 1.7;
-        }
-
-        .hero-cta {
-            display: inline-flex;
-            align-items: center;
-            gap: 12px;
-            background: var(--gradient-purple);
-            color: var(--text-primary);
-            padding: 18px 40px;
-            border-radius: 12px;
-            text-decoration: none;
-            font-size: 16px;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-        }
-
-        .hero-cta:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 20px 40px rgba(107, 92, 231, 0.4);
-        }
-
-        .hero-cta svg {
-            width: 20px;
-            height: 20px;
-        }
-
-        /* Benefits Section */
-        .benefits {
-            padding: 120px 24px;
-            background: var(--bg-secondary);
-        }
-
-        .section-header {
-            text-align: center;
-            margin-bottom: 80px;
-        }
-
-        .section-badge {
-            display: inline-block;
-            background: rgba(107, 92, 231, 0.2);
-            border: 1px solid rgba(107, 92, 231, 0.3);
-            color: var(--accent-purple);
-            padding: 8px 20px;
-            border-radius: 50px;
-            font-size: 12px;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            margin-bottom: 24px;
-        }
-
-        .section-title {
-            font-family: 'Sora', sans-serif;
-            font-size: clamp(32px, 5vw, 48px);
-            font-weight: 700;
-            margin-bottom: 16px;
-        }
-
-        .section-subtitle {
-            font-size: 18px;
-            color: var(--text-secondary);
-            max-width: 600px;
-            margin: 0 auto;
-        }
-
-        .benefits-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 32px;
-        }
-
-        .benefit-card {
-            background: var(--bg-card);
-            border: 1px solid var(--border-color);
-            border-radius: 16px;
-            padding: 40px 32px;
-            transition: transform 0.3s ease, border-color 0.3s ease;
-        }
-
-        .benefit-card:hover {
-            transform: translateY(-8px);
-            border-color: var(--accent-purple);
-        }
-
-        .benefit-icon {
-            width: 64px;
-            height: 64px;
-            background: var(--gradient-purple);
-            border-radius: 16px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin-bottom: 24px;
-        }
-
-        .benefit-icon svg {
-            width: 32px;
-            height: 32px;
-            color: var(--text-primary);
-        }
-
-        .benefit-number {
-            font-family: 'Sora', sans-serif;
-            font-size: 48px;
-            font-weight: 800;
-            background: var(--gradient-purple);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            margin-bottom: 16px;
-        }
-
-        .benefit-card h3 {
-            font-family: 'Sora', sans-serif;
-            font-size: 22px;
-            font-weight: 700;
-            margin-bottom: 12px;
-        }
-
-        .benefit-card p {
-            color: var(--text-secondary);
-            font-size: 15px;
-            line-height: 1.7;
-        }
-
-        /* Problem Section */
-        .problem {
-            padding: 120px 24px;
-            background: var(--bg-primary);
-        }
-
-        .problem-content {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 80px;
-            align-items: center;
-        }
-
-        .problem-text h2 {
-            font-family: 'Sora', sans-serif;
-            font-size: clamp(28px, 4vw, 40px);
-            font-weight: 700;
-            margin-bottom: 24px;
-            line-height: 1.2;
-        }
-
-        .problem-text h2 span {
-            background: var(--gradient-purple);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        .problem-text p {
-            color: var(--text-secondary);
-            font-size: 16px;
-            line-height: 1.8;
-            margin-bottom: 20px;
-        }
-
-        .problem-text .highlight {
-            color: var(--accent-orange-light);
-            font-weight: 600;
-        }
-
-        .problem-image {
-            position: relative;
-            border-radius: 20px;
-            overflow: hidden;
-        }
-
-        .problem-image::before {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(135deg, rgba(107, 92, 231, 0.3) 0%, rgba(74, 144, 217, 0.2) 100%);
-            z-index: 1;
-        }
-
-        .problem-image img {
-            width: 100%;
-            height: 500px;
-            object-fit: cover;
-            display: block;
-        }
-
-        .problem-visual {
-            background: var(--bg-card);
-            border: 1px solid var(--border-color);
-            border-radius: 20px;
-            padding: 60px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            min-height: 500px;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .problem-visual::before {
-            content: '';
-            position: absolute;
-            top: -50%;
-            left: -50%;
-            width: 200%;
-            height: 200%;
-            background: radial-gradient(circle, rgba(107, 92, 231, 0.1) 0%, transparent 50%);
-            animation: pulse 4s ease-in-out infinite;
-        }
-
-        @keyframes pulse {
-            0%, 100% { transform: scale(1); opacity: 0.5; }
-            50% { transform: scale(1.1); opacity: 1; }
-        }
-
-        .code-display {
-            font-family: 'Courier New', monospace;
-            font-size: 14px;
-            color: var(--accent-purple);
-            background: rgba(107, 92, 231, 0.1);
-            padding: 24px;
-            border-radius: 12px;
-            margin-bottom: 24px;
-            position: relative;
-            z-index: 1;
-        }
-
-        .threat-indicator {
-            font-family: 'Sora', sans-serif;
-            font-size: 24px;
-            font-weight: 700;
-            color: var(--accent-orange-light);
-            position: relative;
-            z-index: 1;
-        }
-
-        /* Pricing Section */
-        .pricing {
-            padding: 120px 24px;
-            background: var(--bg-secondary);
-        }
-
-        .pricing-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 32px;
-            align-items: stretch;
-        }
-
-        .pricing-card {
-            background: var(--bg-card);
-            border: 1px solid var(--border-color);
-            border-radius: 20px;
-            padding: 40px 32px;
-            position: relative;
-            transition: transform 0.3s ease, border-color 0.3s ease;
-        }
-
-        .pricing-card:hover {
-            transform: translateY(-8px);
-        }
-
-        .pricing-card.featured {
-            border-color: var(--accent-purple);
-            transform: scale(1.05);
-            z-index: 1;
-        }
-
-        .pricing-card.featured:hover {
-            transform: scale(1.05) translateY(-8px);
-        }
-
-        .pricing-badge {
-            position: absolute;
-            top: -12px;
-            left: 50%;
-            transform: translateX(-50%);
-            background: var(--gradient-purple);
-            color: var(--text-primary);
-            padding: 6px 20px;
-            border-radius: 50px;
-            font-size: 12px;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            white-space: nowrap;
-        }
-
-        .pricing-header {
-            text-align: center;
-            padding-bottom: 24px;
-            border-bottom: 1px solid var(--border-color);
-            margin-bottom: 24px;
-        }
-
-        .pricing-name {
-            font-family: 'Sora', sans-serif;
-            font-size: 20px;
-            font-weight: 700;
-            margin-bottom: 8px;
-        }
-
-        .pricing-description {
-            color: var(--text-secondary);
-            font-size: 14px;
-            margin-bottom: 16px;
-        }
-
-        .pricing-price {
-            display: flex;
-            align-items: baseline;
-            justify-content: center;
-            gap: 4px;
-        }
-
-        .pricing-currency {
-            font-size: 24px;
-            font-weight: 600;
-            color: var(--text-secondary);
-        }
-
-        .pricing-amount {
-            font-family: 'Sora', sans-serif;
-            font-size: 56px;
-            font-weight: 800;
-            line-height: 1;
-        }
-
-        .pricing-card.featured .pricing-amount {
-            background: var(--gradient-purple);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        .pricing-features {
-            list-style: none;
-            margin-bottom: 32px;
-        }
-
-        .pricing-features li {
-            display: flex;
-            align-items: flex-start;
-            gap: 12px;
-            padding: 12px 0;
-            border-bottom: 1px solid var(--border-color);
-            font-size: 14px;
-            color: var(--text-secondary);
-        }
-
-        .pricing-features li:last-child {
-            border-bottom: none;
-        }
-
-        .pricing-features svg {
-            width: 20px;
-            height: 20px;
-            color: var(--accent-purple);
-            flex-shrink: 0;
-            margin-top: 2px;
-        }
-
-        .pricing-cta {
-            display: block;
-            text-align: center;
-            padding: 16px 24px;
-            border-radius: 12px;
-            text-decoration: none;
-            font-size: 14px;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            transition: all 0.3s ease;
-        }
-
-        .pricing-card:not(.featured) .pricing-cta {
-            background: transparent;
-            border: 1px solid var(--border-color);
-            color: var(--text-primary);
-        }
-
-        .pricing-card:not(.featured) .pricing-cta:hover {
-            border-color: var(--accent-purple);
-            background: rgba(107, 92, 231, 0.1);
-        }
-
-        .pricing-card.featured .pricing-cta {
-            background: var(--gradient-purple);
-            color: var(--text-primary);
-        }
-
-        .pricing-card.featured .pricing-cta:hover {
-            box-shadow: 0 10px 30px rgba(107, 92, 231, 0.4);
-        }
-
-        /* Urgency Banner */
-        .urgency-banner {
-            background: linear-gradient(90deg, var(--accent-orange) 0%, var(--accent-orange-light) 100%);
-            padding: 16px 24px;
-            overflow: hidden;
-            position: relative;
-        }
-
-        .urgency-content {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 12px;
-            animation: ticker 20s linear infinite;
-        }
-
-        @keyframes ticker {
-            0% { transform: translateX(100%); }
-            100% { transform: translateX(-100%); }
-        }
-
-        .urgency-text {
-            font-size: 14px;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            white-space: nowrap;
-        }
-
-        .urgency-icon {
-            width: 20px;
-            height: 20px;
-        }
-
-        /* Static Urgency Alert */
-        .urgency-alert {
-            background: rgba(206, 73, 1, 0.2);
-            border: 1px solid var(--accent-orange);
-            border-radius: 12px;
-            padding: 20px 32px;
-            margin: 0 auto 60px;
-            max-width: 600px;
-            text-align: center;
-        }
-
-        .urgency-alert-content {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 16px;
-        }
-
-        .urgency-alert svg {
-            width: 24px;
-            height: 24px;
-            color: var(--accent-orange-light);
-            flex-shrink: 0;
-        }
-
-        .urgency-alert p {
-            font-size: 15px;
-            font-weight: 600;
-            color: var(--accent-orange-light);
-        }
-
-        /* Footer */
-        .footer {
-            padding: 80px 24px 40px;
-            background: var(--bg-primary);
-            border-top: 1px solid var(--border-color);
-        }
-
-        .footer-content {
-            display: grid;
-            grid-template-columns: 2fr 1fr 1fr 1fr;
-            gap: 60px;
-            margin-bottom: 60px;
-        }
-
-        .footer-brand .logo {
-            margin-bottom: 20px;
-            display: inline-block;
-        }
-
-        .footer-brand p {
-            color: var(--text-secondary);
-            font-size: 14px;
-            line-height: 1.7;
-            max-width: 300px;
-        }
-
-        .footer-column h4 {
-            font-family: 'Sora', sans-serif;
-            font-size: 14px;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            margin-bottom: 20px;
-        }
-
-        .footer-column ul {
-            list-style: none;
-        }
-
-        .footer-column li {
-            margin-bottom: 12px;
-        }
-
-        .footer-column a {
-            color: var(--text-secondary);
-            text-decoration: none;
-            font-size: 14px;
-            transition: color 0.3s ease;
-        }
-
-        .footer-column a:hover {
-            color: var(--text-primary);
-        }
-
-        .footer-bottom {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding-top: 40px;
-            border-top: 1px solid var(--border-color);
-        }
-
-        .footer-bottom p {
-            color: var(--text-muted);
-            font-size: 13px;
-        }
-
-        .social-links {
-            display: flex;
-            gap: 16px;
-        }
-
-        .social-links a {
-            width: 40px;
-            height: 40px;
-            background: var(--bg-card);
-            border: 1px solid var(--border-color);
-            border-radius: 10px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--text-secondary);
-            transition: all 0.3s ease;
-        }
-
-        .social-links a:hover {
-            border-color: var(--accent-purple);
-            color: var(--accent-purple);
-        }
-
-        .social-links svg {
-            width: 18px;
-            height: 18px;
-        }
-
-        /* Responsive Design */
-        @media (max-width: 1024px) {
-            .benefits-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
-
-            .pricing-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
-
-            .pricing-card.featured {
-                grid-column: span 2;
-                max-width: 400px;
-                margin: 0 auto;
-            }
-
-            .problem-content {
-                grid-template-columns: 1fr;
-                gap: 60px;
-            }
-
-            .footer-content {
-                grid-template-columns: 1fr 1fr;
-                gap: 40px;
-            }
-        }
-
-        @media (max-width: 768px) {
-            .nav-links {
-                display: none;
-            }
-
-            .hero {
-                padding: 100px 24px 60px;
-            }
-
-            .benefits-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .pricing-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .pricing-card.featured {
-                grid-column: span 1;
-                transform: none;
-            }
-
-            .pricing-card.featured:hover {
-                transform: translateY(-8px);
-            }
-
-            .footer-content {
-                grid-template-columns: 1fr;
-                gap: 40px;
-            }
-
-            .footer-bottom {
-                flex-direction: column;
-                gap: 20px;
-                text-align: center;
-            }
-
-            .urgency-alert-content {
-                flex-direction: column;
-                gap: 12px;
-            }
-        }
-
-        /* Mobile Menu Toggle */
-        .menu-toggle {
-            display: none;
-            flex-direction: column;
-            gap: 5px;
-            background: none;
-            border: none;
-            cursor: pointer;
-            padding: 5px;
-        }
-
-        .menu-toggle span {
-            width: 24px;
-            height: 2px;
-            background: var(--text-primary);
-            border-radius: 2px;
-            transition: all 0.3s ease;
-        }
-
-        @media (max-width: 768px) {
-            .menu-toggle {
-                display: flex;
-            }
-        }
-
-        /* Animations */
-        @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        .animate-fade-up {
-            animation: fadeInUp 0.6s ease forwards;
-        }
-
-        .delay-1 { animation-delay: 0.1s; }
-        .delay-2 { animation-delay: 0.2s; }
-        .delay-3 { animation-delay: 0.3s; }
-        .delay-4 { animation-delay: 0.4s; }
-    </style>
+    <link rel="stylesheet" href="styles.css">
 </head>
 <body>
     <!-- Navigation -->
     <nav class="navbar">
         <div class="container">
-            <a href="#" class="logo">CÓDIGO CENTURIÓN</a>
+            <a href="#" class="logo">CODIGO CENTURION</a>
             <ul class="nav-links">
                 <li><a href="#beneficios">Pilares</a></li>
                 <li><a href="#problema">La Amenaza</a></li>
                 <li><a href="#pricing">Protocolos</a></li>
             </ul>
             <a href="#pricing" class="nav-cta">ACTIVAR PROTOCOLO</a>
-            <button class="menu-toggle" aria-label="Menu">
+            <button class="menu-toggle" aria-label="Menu" aria-expanded="false">
                 <span></span>
                 <span></span>
                 <span></span>
@@ -883,11 +32,11 @@
     <!-- Hero Section -->
     <section class="hero">
         <div class="hero-content">
-            <span class="hero-badge">⚠️ Alerta de Sistema</span>
+            <span class="hero-badge">Alerta de Sistema</span>
             <h1>TU EMPLEO YA TIENE FECHA DE CADUCIDAD.</h1>
-            <p class="hero-subtitle">La pregunta es: ¿Tienes tú un plan de evacuación o esperarás a ser reemplazado por un algoritmo?</p>
+            <p class="hero-subtitle">La pregunta es: Tienes tu un plan de evacuacion o esperaras a ser reemplazado por un algoritmo?</p>
             <a href="#pricing" class="hero-cta">
-                ACTIVAR CÓDIGO CENTURIÓN
+                ACTIVAR CODIGO CENTURION
                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6" />
                 </svg>
@@ -899,9 +48,9 @@
     <section class="benefits" id="beneficios">
         <div class="container">
             <div class="section-header">
-                <span class="section-badge">Inteligencia Estratégica</span>
-                <h2 class="section-title">Los Pilares del Neocórtex</h2>
-                <p class="section-subtitle">Tres elementos fundamentales que separan a los que prosperan de los que serán reemplazados.</p>
+                <span class="section-badge">Inteligencia Estrategica</span>
+                <h2 class="section-title">Los Pilares del Neocortex</h2>
+                <p class="section-subtitle">Tres elementos fundamentales que separan a los que prosperan de los que seran reemplazados.</p>
             </div>
             <div class="benefits-grid">
                 <div class="benefit-card">
@@ -912,7 +61,7 @@
                     </div>
                     <div class="benefit-number">01</div>
                     <h3>Algoritmos</h3>
-                    <p>Domina las herramientas que están redefiniendo las industrias. No seas víctima de la automatización—conviértete en el que la controla. Accede a sistemas de inteligencia artificial diseñados para multiplicar tu productividad.</p>
+                    <p>Domina las herramientas que estan redefiniendo las industrias. No seas victima de la automatizacion—conviertete en el que la controla. Accede a sistemas de inteligencia artificial disenados para multiplicar tu productividad.</p>
                 </div>
                 <div class="benefit-card">
                     <div class="benefit-icon">
@@ -922,7 +71,7 @@
                     </div>
                     <div class="benefit-number">02</div>
                     <h3>Eficiencia</h3>
-                    <p>Optimiza cada hora de tu día. Los que trabajan más duro no son los que ganan más—son los que trabajan más inteligentemente. Aprende a eliminar el trabajo innecesario y multiplicar resultados.</p>
+                    <p>Optimiza cada hora de tu dia. Los que trabajan mas duro no son los que ganan mas—son los que trabajan mas inteligentemente. Aprende a eliminar el trabajo innecesario y multiplicar resultados.</p>
                 </div>
                 <div class="benefit-card">
                     <div class="benefit-icon">
@@ -931,8 +80,8 @@
                         </svg>
                     </div>
                     <div class="benefit-number">03</div>
-                    <h3>Protección</h3>
-                    <p>Construye un patrimonio blindado contra la disrupción. Mientras otros pierden empleos, tú diversificarás ingresos. Crea múltiples fuentes de riqueza que no dependan de un solo empleador o industria.</p>
+                    <h3>Proteccion</h3>
+                    <p>Construye un patrimonio blindado contra la disrupcion. Mientras otros pierden empleos, tu diversificaras ingresos. Crea multiples fuentes de riqueza que no dependan de un solo empleador o industria.</p>
                 </div>
             </div>
         </div>
@@ -944,29 +93,29 @@
             <div class="problem-content">
                 <div class="problem-text">
                     <span class="section-badge">Disparador Reptiliano</span>
-                    <h2>La <span>Amenaza Silenciosa</span> Que Ya Está En Tu Puerta</h2>
-                    <p>Mientras lees esto, <span class="highlight">un algoritmo está siendo entrenado para hacer tu trabajo.</span> No es ciencia ficción. No es el futuro lejano. Está pasando ahora mismo, en este preciso instante.</p>
-                    <p>Las grandes corporaciones no están esperando. Ya están reemplazando departamentos enteros con sistemas automatizados. Y los primeros en caer no son los menos preparados—son los que <span class="highlight">creyeron que su empleo era seguro.</span></p>
-                    <p>Pero hay otro camino. Un camino que los que entienden están tomando silenciosamente. Un camino que transforma la amenaza en oportunidad. Imagina una vida donde tú controlas los algoritmos en lugar de ser controlado por ellos. Donde cada cena familiar es tranquila porque sabes que tu futuro está asegurado.</p>
-                    <p><span class="highlight">El Código Centurión es ese camino.</span></p>
+                    <h2>La <span>Amenaza Silenciosa</span> Que Ya Esta En Tu Puerta</h2>
+                    <p>Mientras lees esto, <span class="highlight">un algoritmo esta siendo entrenado para hacer tu trabajo.</span> No es ciencia ficcion. No es el futuro lejano. Esta pasando ahora mismo, en este preciso instante.</p>
+                    <p>Las grandes corporaciones no estan esperando. Ya estan reemplazando departamentos enteros con sistemas automatizados. Y los primeros en caer no son los menos preparados—son los que <span class="highlight">creyeron que su empleo era seguro.</span></p>
+                    <p>Pero hay otro camino. Un camino que los que entienden estan tomando silenciosamente. Un camino que transforma la amenaza en oportunidad. Imagina una vida donde tu controlas los algoritmos en lugar de ser controlado por ellos. Donde cada cena familiar es tranquila porque sabes que tu futuro esta asegurado.</p>
+                    <p><span class="highlight">El Codigo Centurion es ese camino.</span></p>
                 </div>
                 <div class="problem-visual">
                     <div class="code-display">
-                        &gt; ANÁLISIS DE RIESGO LABORAL<br>
+                        &gt; ANALISIS DE RIESGO LABORAL<br>
                         &gt; SECTOR: TRADICIONAL<br>
                         &gt; PROBABILIDAD REEMPLAZO: 73.4%<br>
                         &gt; TIEMPO ESTIMADO: 18-36 MESES<br>
-                        &gt; ESTADO: <span style="color: var(--accent-orange-light);">CRÍTICO</span>
+                        &gt; ESTADO: <span style="color: var(--accent-orange-light);">CRITICO</span>
                     </div>
                     <div class="threat-indicator">
-                        ⚠️ VENTANA DE ACCIÓN CERRÁNDOSE
+                        VENTANA DE ACCION CERRANDOSE
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Urgency Alert -->
+    <!-- Pricing Section -->
     <section class="pricing" id="pricing">
         <div class="container">
             <div class="urgency-alert">
@@ -975,19 +124,19 @@
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
                     </svg>
-                    <p>⚡ ALERTA DE SISTEMA: 47 personas están viendo esta oferta en este momento</p>
+                    <p>ALERTA DE SISTEMA: 47 personas estan viendo esta oferta en este momento</p>
                 </div>
             </div>
 
             <div class="section-header">
-                <span class="section-badge">Niveles de Adquisición</span>
-                <h2 class="section-title">Elige Tu Protocolo de Protección</h2>
-                <p class="section-subtitle">Tres niveles diseñados para diferentes etapas de tu evolución financiera.</p>
+                <span class="section-badge">Niveles de Adquisicion</span>
+                <h2 class="section-title">Elige Tu Protocolo de Proteccion</h2>
+                <p class="section-subtitle">Tres niveles disenados para diferentes etapas de tu evolucion financiera.</p>
             </div>
 
             <div class="pricing-grid">
                 <!-- Tier 1 -->
-                <div class="pricing-card">
+                <div class="pricing-card" data-tier="base">
                     <div class="pricing-header">
                         <h3 class="pricing-name">Protocolo de Entrada Base</h3>
                         <p class="pricing-description">Para quienes dan el primer paso</p>
@@ -1001,7 +150,7 @@
                             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
                             </svg>
-                            Guía de Diagnóstico de Riesgo Laboral
+                            Guia de Diagnostico de Riesgo Laboral
                         </li>
                         <li>
                             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -1013,23 +162,23 @@
                             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
                             </svg>
-                            Acceso a Comunidad Básica
+                            Acceso a Comunidad Basica
                         </li>
                         <li>
                             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
                             </svg>
-                            1 Masterclass de Introducción
+                            1 Masterclass de Introduccion
                         </li>
                     </ul>
-                    <a href="#" class="pricing-cta">EJECUTAR PROTOCOLO</a>
+                    <button class="pricing-cta" data-plan="base">EJECUTAR PROTOCOLO</button>
                 </div>
 
                 <!-- Tier 2 - Featured -->
-                <div class="pricing-card featured">
-                    <div class="pricing-badge">🏆 Más Elegido</div>
+                <div class="pricing-card featured" data-tier="featured">
+                    <div class="pricing-badge">Mas Elegido</div>
                     <div class="pricing-header">
-                        <h3 class="pricing-name">Estrategia de Vindicación Financiera</h3>
+                        <h3 class="pricing-name">Estrategia de Vindicacion Financiera</h3>
                         <p class="pricing-description">El camino completo hacia la libertad</p>
                         <div class="pricing-price">
                             <span class="pricing-currency">$</span>
@@ -1047,41 +196,41 @@
                             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
                             </svg>
-                            Curso Completo "Dominio de IA" (12 módulos)
+                            Curso Completo "Dominio de IA" (12 modulos)
                         </li>
                         <li>
                             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
                             </svg>
-                            Plantillas de Automatización Personal
+                            Plantillas de Automatizacion Personal
                         </li>
                         <li>
                             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
                             </svg>
-                            Guía de Ingresos Diversificados
+                            Guia de Ingresos Diversificados
                         </li>
                         <li>
                             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
                             </svg>
-                            Acceso VIP a Comunidad Centurión
+                            Acceso VIP a Comunidad Centurion
                         </li>
                         <li>
                             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
                             </svg>
-                            Sesión Grupal Mensual en Vivo
+                            Sesion Grupal Mensual en Vivo
                         </li>
                     </ul>
-                    <a href="#" class="pricing-cta">ASEGURAR MI LEGADO</a>
+                    <button class="pricing-cta" data-plan="featured">ASEGURAR MI LEGADO</button>
                 </div>
 
                 <!-- Tier 3 -->
-                <div class="pricing-card">
+                <div class="pricing-card" data-tier="elite">
                     <div class="pricing-header">
-                        <h3 class="pricing-name">Comando de Élite Patrimonial</h3>
-                        <p class="pricing-description">Transformación total y acompañamiento</p>
+                        <h3 class="pricing-name">Comando de Elite Patrimonial</h3>
+                        <p class="pricing-description">Transformacion total y acompanamiento</p>
                         <div class="pricing-price">
                             <span class="pricing-currency">$</span>
                             <span class="pricing-amount">1,997</span>
@@ -1092,19 +241,19 @@
                             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
                             </svg>
-                            Todo lo de Vindicación Financiera +
+                            Todo lo de Vindicacion Financiera +
                         </li>
                         <li>
                             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
                             </svg>
-                            6 Sesiones de Mentoría 1:1
+                            6 Sesiones de Mentoria 1:1
                         </li>
                         <li>
                             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
                             </svg>
-                            Plan de Acción Personalizado
+                            Plan de Accion Personalizado
                         </li>
                         <li>
                             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -1116,16 +265,16 @@
                             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
                             </svg>
-                            Línea Directa de Soporte Prioritario
+                            Linea Directa de Soporte Prioritario
                         </li>
                         <li>
                             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
                             </svg>
-                            Certificación Gestor de Activos Independiente
+                            Certificacion Gestor de Activos Independiente
                         </li>
                     </ul>
-                    <a href="#" class="pricing-cta">EJECUTAR PROTOCOLO</a>
+                    <button class="pricing-cta" data-plan="elite">EJECUTAR PROTOCOLO</button>
                 </div>
             </div>
         </div>
@@ -1137,7 +286,7 @@
             <svg class="urgency-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
             </svg>
-            <span class="urgency-text">⚡ ALERTA: 47 personas viendo esta oferta ahora • El precio aumentará en las próximas 24 horas • Cupos limitados para mentoría 1:1 • No esperes a ser reemplazado</span>
+            <span class="urgency-text">ALERTA: 47 personas viendo esta oferta ahora | El precio aumentara en las proximas 24 horas | Cupos limitados para mentoria 1:1 | No esperes a ser reemplazado</span>
             <svg class="urgency-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
             </svg>
@@ -1149,15 +298,15 @@
         <div class="container">
             <div class="footer-content">
                 <div class="footer-brand">
-                    <a href="#" class="logo">CÓDIGO CENTURIÓN</a>
-                    <p>Tu plan de evacuación hacia la independencia financiera. Domina los algoritmos antes de que ellos te dominen a ti.</p>
+                    <a href="#" class="logo">CODIGO CENTURION</a>
+                    <p>Tu plan de evacuacion hacia la independencia financiera. Domina los algoritmos antes de que ellos te dominen a ti.</p>
                 </div>
                 <div class="footer-column">
                     <h4>Protocolos</h4>
                     <ul>
                         <li><a href="#pricing">Entrada Base</a></li>
-                        <li><a href="#pricing">Vindicación Financiera</a></li>
-                        <li><a href="#pricing">Comando Élite</a></li>
+                        <li><a href="#pricing">Vindicacion Financiera</a></li>
+                        <li><a href="#pricing">Comando Elite</a></li>
                     </ul>
                 </div>
                 <div class="footer-column">
@@ -1171,14 +320,14 @@
                 <div class="footer-column">
                     <h4>Legal</h4>
                     <ul>
-                        <li><a href="#">Términos</a></li>
+                        <li><a href="#">Terminos</a></li>
                         <li><a href="#">Privacidad</a></li>
                         <li><a href="#">Contacto</a></li>
                     </ul>
                 </div>
             </div>
             <div class="footer-bottom">
-                <p>© 2024 Código Centurión. Todos los derechos reservados.</p>
+                <p>2024 Codigo Centurion. Todos los derechos reservados.</p>
                 <div class="social-links">
                     <a href="#" aria-label="Twitter">
                         <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24">
@@ -1200,64 +349,6 @@
         </div>
     </footer>
 
-    <script>
-        // Smooth scroll for anchor links
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
-                if (target) {
-                    target.scrollIntoView({
-                        behavior: 'smooth',
-                        block: 'start'
-                    });
-                }
-            });
-        });
-
-        // Navbar background on scroll
-        const navbar = document.querySelector('.navbar');
-        window.addEventListener('scroll', () => {
-            if (window.scrollY > 50) {
-                navbar.style.background = 'rgba(11, 11, 11, 0.98)';
-            } else {
-                navbar.style.background = 'rgba(11, 11, 11, 0.95)';
-            }
-        });
-
-        // Animate elements on scroll
-        const observerOptions = {
-            threshold: 0.1,
-            rootMargin: '0px 0px -50px 0px'
-        };
-
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.style.opacity = '1';
-                    entry.target.style.transform = 'translateY(0)';
-                }
-            });
-        }, observerOptions);
-
-        document.querySelectorAll('.benefit-card, .pricing-card').forEach(el => {
-            el.style.opacity = '0';
-            el.style.transform = 'translateY(30px)';
-            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
-            observer.observe(el);
-        });
-
-        // Dynamic viewer count
-        const viewerCount = document.querySelectorAll('.urgency-alert p, .urgency-text');
-        setInterval(() => {
-            const randomChange = Math.floor(Math.random() * 5) - 2;
-            let currentCount = 47 + randomChange;
-            if (currentCount < 40) currentCount = 40;
-            if (currentCount > 55) currentCount = 55;
-            viewerCount.forEach(el => {
-                el.innerHTML = el.innerHTML.replace(/\d+ personas/, currentCount + ' personas');
-            });
-        }, 5000);
-    </script>
+    <script src="main.js"></script>
 </body>
 </html>
